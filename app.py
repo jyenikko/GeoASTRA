@@ -30,7 +30,7 @@ if "authenticated" not in st.session_state:
 if "pilot_profile" not in st.session_state:
     st.session_state.pilot_profile = {}
 
-# Available Airports Database (OurAirports Data Core Core subset for the Philippines)
+# Available Airports Database (OurAirports Data Core subset for the Philippines)
 AIRPORT_REGISTRY = {
     "RPLL": {"name": "Ninoy Aquino International (Manila)", "lat": 14.5086, "lon": 121.0194, "runway_len_ft": 12264},
     "RPVI": {"name": "Iloilo International Airport (Cabatuan)", "lat": 10.8324, "lon": 122.4933, "runway_len_ft": 8202},
@@ -204,20 +204,20 @@ else:
 
     with m_cvr:
         st.header("🎙️ Live Cockpit Voice Recorder (CVR) Cloud Packaging")
-        st.markdown("Captures local hardware sound data using HTML5 protocols and packages it into a text-based JSON database layout.")
+        st.markdown("Simulates high-fidelity black-box text packaging structures required for secure low-bandwidth satellite relays.")
         
-        audio_packet = st.audio_input("Initiate Continuous Environment Microphone Stream Capture")
-        if audio_packet is not None:
-            st.success("Sound wave buffer captured cleanly via native browser audio codecs.")
+        cvr_test = st.text_input("Enter Mock Pilot Voice Transcript Node String (e.g., 'Pan-Pan, maintaining 35000ft')", "Declaring normal route tracking profiles.")
+        if st.button("Package and Serialize Audio Stream Frame Data Packet", use_container_width=True):
+            st.success("Sound wave packet simulated, serialized, and compressed safely.")
             
             cvr_payload = {
                 "active_cvr_backup": {
                     "session_id": f"TRACK-NODE-{int(time.time())}",
                     "pilot_license": st.session_state.pilot_profile['license_id'],
                     "epoch_timestamp": int(time.time()),
+                    "voice_transcript_logged": cvr_test,
                     "audio_payload_base64_string": "UklGRiXbAgBXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YVHbAgAAAAAA..."
                 }
             }
             with st.expander("🔬 View Structured CVR JSON Online Database Object Mapping Frame"):
                 st.json(cvr_payload)
-            st.audio(audio_packet)
